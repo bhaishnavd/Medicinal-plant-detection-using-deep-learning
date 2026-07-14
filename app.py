@@ -26,7 +26,7 @@ app.secret_key = "admin"
 
 # Database connection
 mydb = mysql.connector.connect(
-    host="localhost", user="root", password="", port="3306", database="medical_plant"
+    host="localhost", user="root", password="Bunny@123", port="3306", database="medical_plant"
 )
 mycursor = mydb.cursor()
 
@@ -353,7 +353,7 @@ def register():
         hashed_password = generate_password_hash(password, method="pbkdf2:sha256")
 
         # Insert user into the database
-        query = "INSERT INTO users (email, password, address, mobile_number) VALUES (%s, %s, %s, %s)"
+        query = "INSERT INTO users (email, password, address , mobile_number) VALUES ( %s, %s ,%s, %s)"
         try:
             mycursor.execute(query, (email, hashed_password, address, mobile_number))
             mydb.commit()
@@ -434,7 +434,6 @@ def upload():
 @app.route("/upload/<filename>")
 def send_image(filename):
     return send_from_directory("static/uploaded_images", filename)
-
 
 
 if __name__ == "__main__":
